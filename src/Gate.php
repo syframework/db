@@ -169,11 +169,7 @@ class Gate {
 			return $statement->rowCount();
 		} catch (\PDOException $e) {
 			$this->logQuery($sql, array('message' => $e->getMessage(), 'level' => \Psr\Log\LogLevel::ERROR));
-			if (intval($e->getCode()) === 23000) {
-				throw new IntegrityConstraintViolationException($e->errorInfo[2], $e->errorInfo[1], $e);
-			} else {
-				throw new ExecuteException($e->errorInfo[2], $e->errorInfo[1], $e);
-			}
+			throw new ExecuteException($e->errorInfo[2], $e->errorInfo[1], $e);
 		}
 	}
 
@@ -385,5 +381,3 @@ class QueryColumnException extends Exception {}
 class QueryObjectException extends Exception {}
 
 class QueryOneException extends Exception {}
-
-class IntegrityConstraintViolationException extends Exception {}
