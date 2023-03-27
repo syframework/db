@@ -20,5 +20,8 @@
 		"psr-4": {
 			"Sy\\Db\\": "src/"
 		}
+	},
+	"scripts": {
+		"test": "phpunit --coverage-text --whitelist src tests"
 	}
 }

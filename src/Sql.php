@@ -3,10 +3,19 @@ namespace Sy\Db;
 
 class Sql {
 
+	/**
+	 * @var string
+	 */
 	private $sql;
 
+	/**
+	 * @var array
+	 */
 	private $params;
 
+	/**
+	 * @var array
+	 */
 	private $analysedParams;
 
 	public function __construct($sql, $params = array()) {
@@ -16,14 +25,16 @@ class Sql {
 		$this->analyse();
 	}
 
-	public function __toString() {
-		return $this->getSql() . PHP_EOL . print_r($this->params, true);
-	}
-
+	/**
+	 * @return string
+	 */
 	public function getSql() {
 		return $this->sql;
 	}
 
+	/**
+	 * @return array
+	 */
 	public function getParams() {
 		return $this->params;
 	}
@@ -46,6 +57,10 @@ class Sql {
 			$keys[] = $key . $k;
 		}
 		$this->sql = str_replace($key, implode(',', $keys), $this->sql);
+	}
+
+	public function __toString() {
+		return $this->getSql() . PHP_EOL . print_r($this->params, true);
 	}
 
 }

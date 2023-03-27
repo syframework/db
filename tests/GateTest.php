@@ -11,8 +11,8 @@ class GateTest extends TestCase {
 	 */
 	protected $gate;
 
-	protected function setUp() : void {
-		$this->gate = new Gate('sqlite::memory:');
+	protected function setUp(): void {
+		$this->gate = new Gate();
 		$this->gate->execute('
 			CREATE TABLE t_user (
 				id INTEGER PRIMARY KEY,
@@ -24,7 +24,7 @@ class GateTest extends TestCase {
 		$this->gate->insert('t_user', array('id' => 2, 'firstname' => 'Jane', 'lastname' => 'Doe'));
 		$this->gate->insert('t_user', array('id' => 3, 'firstname' => 'John', 'lastname' => 'Wick'));
 	}
-	
+
 	protected function tearDown(): void {
 		$this->gate->execute('DROP TABLE t_user');
 	}
