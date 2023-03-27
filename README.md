@@ -7,7 +7,7 @@ Database layer based on PDO
 Install the latest version with
 
 ```bash
-$ composer require sy/db
+composer require sy/db
 ```
 
 ## Basic Usage
