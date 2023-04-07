@@ -315,7 +315,9 @@ class Gate {
 	 * @return int The number of affected rows.
 	 */
 	public function insert($table, array $bind) {
-		$bind = array_filter($bind, 'strlen');
+		$bind = array_filter($bind, function($v) {
+			return !is_null($v) and $v !== '' and $v !== false;
+		});
 		$columns = array_keys($bind);
 		$columns = empty($columns) ? '' : '`' . implode('`,`', $columns) . '`';
 		$values = array_values($bind);
