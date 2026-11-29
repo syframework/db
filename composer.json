@@ -22,6 +22,6 @@
 		}
 	},
 	"scripts": {
-		"test": "phpunit --coverage-text --whitelist src tests"
+		"test": "XDEBUG_MODE=coverage phpunit --coverage-text --whitelist src tests"
 	}
 }
