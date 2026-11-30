@@ -48,3 +48,17 @@ Array
         )
 )
 ```
+## Tests
+
+```bash
+composer test
+```
+
+The `test` script enables the coverage driver itself (`XDEBUG_MODE=coverage`),
+so nothing has to be exported first, and `--coverage-filter src` keeps the report
+on this package.
+
+`GateTest` opens the default connection, `sqlite::memory:`, so the suite needs the
+`pdo_sqlite` extension: without it PHPUnit reports `PDOException: could not find
+driver` on every `Gate` test (the `Sql` test still runs) and the script exits
+non-zero.
